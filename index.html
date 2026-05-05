@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水语星辰 - 今日水历</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 背景星空 -->
+    <div class="stars-container" id="starsContainer"></div>
+    
+    <!-- 水波纹背景 -->
+    <div class="water-ripple" id="waterRipple"></div>
+    
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">🌊</span>
+            <span class="brand-text">水语星辰</span>
+        </div>
+        <div class="nav-links">
+            <a href=" " class="nav-link active">今日水历</a >
+            <a href="explore.html" class="nav-link">水书探秘</a >
+            <a href="compass.html" class="nav-link">水历罗盘</a >
+            <a href="life.html" class="nav-link">水族生活</a >
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 左侧：今日水历卡片 -->
+        <section class="calendar-card">
+            <div class="card-header">
+                <div class="date-display">
+                    <span class="lunar-year">丙午年</span>
+                    <span class="solar-date" id="solarDate">2026年5月1日</span>
+                    <span class="weekday" id="weekday">星期五</span>
+                </div>
+                <div class="festival-badge" id="festivalBadge">
+                    🎉 五一劳动节
+                </div>
+            </div>
+
+            <div class="card-body">
+                <!-- 吉凶指示 -->
+                <div class="fortune-indicator">
+                    <div class="fortune-circle" id="fortuneCircle">
+                        <span class="fortune-text">大吉</span>
+                    </div>
+                    <div class="fortune-details">
+                        <p class="fortune-element">🟢 宜：出行、会友、祈福</p >
+                        <p class="fortune-element avoid">🔴 忌：动土、开仓</p >
+                    </div>
+                </div>
+
+                <!-- 水书文字展示 -->
+                <div class="suichar-display">
+                    <h3>📜 今日水书</h3>
+                    <div class="suichar-grid" id="suiCharGrid">
+                        <!-- 动态生成水书文字卡片 -->
+                    </div>
+                </div>
+
+                <!-- 五行指示 -->
+                <div class="wuxing-display">
+                    <div class="wuxing-element fire" id="wuxingElement">
+                        <span class="wuxing-icon">🔥</span>
+                        <span class="wuxing-text">火旺之日</span>
+                    </div>
+                    <p class="wuxing-tip">今日五行属火，建议着红色衣物，以应天时</p >
+                </div>
+
+                <!-- 水语谚语 -->
+                <div class="proverb-display">
+                    <div class="proverb-icon">💧</div>
+                    <p class="proverb-text" id="proverbText">
+                        "阳气升腾，利远行。聚众饮酒，齐声喊秀。"
+                    </p >
+                    <p class="proverb-source">——《泐睢》·春季篇</p >
+                </div>
+            </div>
+        </section>
+
+        <!-- 右侧：星宿与天气面板 -->
+        <aside class="side-panel">
+            <!-- 星宿播报 -->
+            <div class="panel-card stars-panel">
+                <div class="panel-header">
+                    <h3>⭐ 今夜星宿</h3>
+                    <span class="location-tag">📍 北京</span>
+                </div>
+                <div class="star-visualization" id="starViz">
+                    <canvas id="starCanvas"></canvas>
+                </div>
+                <div class="star-info">
+                    <p class="star-name">角宿 · 东方青龙第一宿</p >
+                    <p class="star-meaning">象征新生与希望，主文运昌盛</p >
+                    <div class="star-position">
+                        <span>方位：东偏南 23°</span>
+                        <span>可见：20:30 升起</span>
+                    </div>
+                </div>
+                <div class="star-comparison">
+                    <small>水书称"蛟" · 汉曰"角木蛟"</small>
+                </div>
+            </div>
+
+            <!-- 水语天气 -->
+            <div class="panel-card weather-panel">
+                <div class="panel-header">
+                    <h3>🌊 水语天气</h3>
+                </div>
+                <div class="weather-content">
+                    <div class="weather-main">
+                        <span class="weather-icon">⛅</span>
+                        <span class="weather-temp">24°C</span>
+                        <span class="weather-desc">晴转多云</span>
+                    </div>
+                    <div class="weather-proverb">
+                        <p>"清明断雪，谷雨断霜"</p >
+                        <small>虽已过谷雨，初夏气息渐浓</small>
+                    </div>
+                    <div class="weather-farming">
+                        <p>🌾 农事提醒：水族村寨此时正忙于插秧前的准备</p >
+                    </div>
+                </div>
+            </div>
+
+            <!-- 水语寄语 -->
+            <div class="panel-card message-panel">
+                <div class="message-content">
+                    <p class="message-quote">"饮睢水，成睢人"</p >
+                    <p class="message-sub">虽身在京城，心向黔南古韵</p >
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- 底部信息 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>⚠️ 本站历法推演仅供参考文化体验，非实际吉凶判断</p >
+            <p>水书作为国家级非物质文化遗产，正面临传承困境。</p >
+            <a href="#" class="footer-link">了解更多关于水书保护 →</a >
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水族生活 | 水语星辰</title>
+    <link rel="stylesheet" href="life.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 星空背景 -->
+    <div class="stars-bg" id="starsBg"></div>
+
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <span class="brand-icon">🌊</span>
+            <span class="brand-text">水语星辰</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">今日水历</a>
+            <a href="explore.html" class="nav-link">水书探秘</a>
+            <a href="compass.html" class="nav-link">水历罗盘</a>
+            <a href="life.html" class="nav-link active">水族生活</a>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+
+        <!-- ====== 板块切换标签 ====== -->
+        <div class="tab-bar">
+            <button class="tab-btn active" data-tab="embroidery">
+                <span class="tab-icon">🧵</span>
+                <span>马尾绣工坊</span>
+            </button>
+            <button class="tab-btn" data-tab="kitchen">
+                <span class="tab-icon">🍲</span>
+                <span>酸辣厨房</span>
+            </button>
+            <button class="tab-btn" data-tab="architecture">
+                <span class="tab-icon">🏠</span>
+                <span>干栏建筑</span>
+            </button>
+        </div>
+
+        <!-- ====== 板块A：马尾绣工坊 ====== -->
+        <section class="tab-content active" id="tab-embroidery">
+            <div class="content-layout">
+                <!-- 左侧：展示区 -->
+                <div class="showcase">
+                    <div class="showcase-header">
+                        <h2>🧵 马尾绣工坊</h2>
+                        <p class="showcase-subtitle">国家级非物质文化遗产 · 水族妇女的指尖艺术</p>
+                    </div>
+                    
+                    <!-- 360度展示模拟 -->
+                    <div class="embroidery-display">
+                        <div class="embroidery-frame" id="embroideryFrame">
+                            <div class="embroidery-piece" id="embroideryPiece">
+                                <div class="pattern-layer" id="patternLayer1"></div>
+                                <div class="pattern-layer" id="patternLayer2"></div>
+                                <div class="pattern-layer" id="patternLayer3"></div>
+                            </div>
+                            <div class="rotate-hint">🖱️ 拖拽旋转查看</div>
+                        </div>
+                        
+                        <!-- 制作步骤指示器 -->
+                        <div class="step-indicators" id="stepIndicators">
+                            <div class="step-dot active" data-step="0"></div>
+                            <div class="step-dot" data-step="1"></div>
+                            <div class="step-dot" data-step="2"></div>
+                            <div class="step-dot" data-step="3"></div>
+                            <div class="step-dot" data-step="4"></div>
+                        </div>
+                    </div>
+
+                    <!-- 制作步骤详情 -->
+                    <div class="steps-detail">
+                        <div class="step-card active" id="stepCard0">
+                            <div class="step-number">01</div>
+                            <h3>选马尾</h3>
+                            <p>精选优质白马尾毛，要求粗细均匀、韧性十足。一根马尾长约60-80厘米，是绣品的"骨架"。</p>
+                        </div>
+                        <div class="step-card" id="stepCard1">
+                            <div class="step-number">02</div>
+                            <h3>缠丝线</h3>
+                            <p>用白丝线将马尾紧密缠绕成"马尾线"。缠绕时要均匀用力，保证线条光滑饱满。</p>
+                        </div>
+                        <div class="step-card" id="stepCard2">
+                            <div class="step-number">03</div>
+                            <h3>绘图样</h3>
+                            <p>在底布上绘制传统图案：蝴蝶、凤凰、鱼纹、漩涡纹等，寓意吉祥与丰收。</p>
+                        </div>
+                        <div class="step-card" id="stepCard3">
+                            <div class="step-number">04</div>
+                            <h3>盘绣成型</h3>
+                            <p>将马尾线沿图案轮廓盘绕，用针线固定。马尾的硬挺使图案呈现浮雕般的立体感。</p>
+                        </div>
+                        <div class="step-card" id="stepCard4">
+                            <div class="step-number">05</div>
+                            <h3>成品</h3>
+                            <p>一件精美的马尾绣背带，需耗时数月。水族女子出嫁时，母亲会亲手绣制作为嫁妆。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：穿针引线小游戏 -->
+                <aside class="mini-game">
+                    <div class="game-header">
+                        <h3>🎮 穿针引线</h3>
+                        <p>模拟马尾绣的缠线过程</p>
+                    </div>
+                    <div class="game-area" id="gameArea">
+                        <canvas id="gameCanvas"></canvas>
+                        <div class="game-score">
+                            <span>已缠线：</span>
+                            <span class="score-value" id="threadCount">0</span>
+                            <span>圈</span>
+                        </div>
+                        <div class="game-best">
+                            <span>最佳：</span>
+                            <span id="bestScore">0</span>
+                            <span>圈</span>
+                        </div>
+                    </div>
+                    <div class="game-controls">
+                        <button class="game-btn" id="btnStartGame">🔄 开始绕线</button>
+                        <button class="game-btn secondary" id="btnResetGame">↩️ 重新开始</button>
+                    </div>
+                    <div class="game-tip">
+                        <p>💡 <strong>玩法：</strong>用鼠标或手指在圆形轨迹上顺时针画圈，模拟缠绕马尾线</p>
+                    </div>
+                    <div class="game-achievement" id="gameAchievement" style="display:none;">
+                        <div class="achievement-icon">🏆</div>
+                        <p>太棒了！你完成了一段马尾线！</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ====== 板块B：酸辣厨房 ====== -->
+        <section class="tab-content" id="tab-kitchen">
+            <div class="content-layout">
+                <!-- 左侧：厨房展示 -->
+                <div class="showcase">
+                    <div class="showcase-header">
+                        <h2>🍲 酸辣厨房</h2>
+                        <p class="showcase-subtitle">无菜不酸 · 无辣不食 · 饭稻羹鱼</p>
+                    </div>
+
+                    <!-- 餐桌场景 -->
+                    <div class="kitchen-scene" id="kitchenScene">
+                        <div class="dining-table">
+                            <!-- 鱼包韭菜 -->
+                            <div class="dish-card" data-dish="fish">
+                                <div class="dish-emoji">🐟</div>
+                                <div class="dish-name">鱼包韭菜</div>
+                                <div class="dish-desc">水族祭祀必备</div>
+                            </div>
+                            <!-- 酸汤 -->
+                            <div class="dish-card" data-dish="sour">
+                                <div class="dish-emoji">🍜</div>
+                                <div class="dish-name">酸汤鱼</div>
+                                <div class="dish-desc">酸辣鲜香</div>
+                            </div>
+                            <!-- 糯米饭 -->
+                            <div class="dish-card" data-dish="rice">
+                                <div class="dish-emoji">🍚</div>
+                                <div class="dish-name">五色糯米饭</div>
+                                <div class="dish-desc">节日佳肴</div>
+                            </div>
+                            <!-- 米酒 -->
+                            <div class="dish-card interactive" data-dish="wine" id="wineCard">
+                                <div class="dish-emoji">🍶</div>
+                                <div class="dish-name">九阡酒</div>
+                                <div class="dish-desc">点击敬酒 →</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 食谱详情弹窗触发区 -->
+                    <div class="recipe-detail" id="recipeDetail">
+                        <div class="recipe-placeholder">
+                            <span class="recipe-icon">👆</span>
+                            <p>点击菜肴卡片查看详细食谱</p>
+                        </div>
+                        <div class="recipe-content" id="recipeContent" style="display:none;">
+                            <h3 id="recipeTitle"></h3>
+                            <div class="recipe-info">
+                                <div class="recipe-section">
+                                    <h4>📝 食材</h4>
+                                    <p id="recipeIngredients"></p>
+                                </div>
+                                <div class="recipe-section">
+                                    <h4>👨‍🍳 做法</h4>
+                                    <p id="recipeSteps"></p>
+                                </div>
+                                <div class="recipe-section">
+                                    <h4>📖 文化典故</h4>
+                                    <p id="recipeStory"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：互动区 -->
+                <aside class="kitchen-interact">
+                    <!-- 敬酒互动 -->
+                    <div class="interact-card wine-interact">
+                        <h3>🍶 水族敬酒</h3>
+                        <p>水族人宴席上敬酒时，众人齐声高喊：</p>
+                        <button class="shout-btn" id="btnShout">
+                            <span class="shout-text">喊 "秀！"</span>
+                        </button>
+                        <div class="shout-display" id="shoutDisplay">
+                            <span class="shout-word">秀！！！</span>
+                            <span class="shout-meaning">（干杯！吉祥！）</span>
+                        </div>
+                        <div class="shout-particles" id="shoutParticles"></div>
+                    </div>
+
+                    <!-- 酸辣度测试 -->
+                    <div class="interact-card spice-test">
+                        <h3>🌶️ 你的酸辣耐受度</h3>
+                        <p>水族饮食以酸辣著称，来测测你能吃多辣：</p>
+                        <div class="spice-slider">
+                            <input type="range" id="spiceLevel" min="1" max="5" value="3">
+                            <div class="spice-labels">
+                                <span>🌶️ 微辣</span>
+                                <span>🌶️🌶️ 中辣</span>
+                                <span>🌶️🌶️🌶️ 特辣</span>
+                                <span>🌶️🌶️🌶️🌶️ 变态辣</span>
+                                <span>🔥 水族辣</span>
+                            </div>
+                        </div>
+                        <div class="spice-result" id="spiceResult">
+                            你能适应 <strong>中辣</strong> 水平 — 可以尝试水族酸汤鱼！
+                        </div>
+                    </div>
+
+                    <!-- 水族饮食谚语 -->
+                    <div class="interact-card proverb-card">
+                        <h3>📜 饮食谚语</h3>
+                        <div class="proverb-scroll" id="proverbScroll">
+                            <p>"饭稻羹鱼，无酸不食"</p>
+                            <p>"三天不吃酸，走路打蹿蹿"</p>
+                            <p>"鱼包韭菜香，神仙也跳墙"</p>
+                            <p>"糯米酿酒甜，客人醉三年"</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- 敬酒弹窗 -->
+            <div class="toast-overlay" id="toastOverlay">
+                <div class="toast-content">
+                    <div class="toast-animation" id="toastAnimation">
+                        <span class="toast-emoji">🍶</span>
+                    </div>
+                    <div class="toast-word">秀！！！</div>
+                    <p class="toast-meaning">水语意为"干杯"，象征团结与喜庆</p>
+                    <button class="toast-close" id="toastClose">再来一杯</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== 板块C：干栏建筑 ====== -->
+        <section class="tab-content" id="tab-architecture">
+            <div class="content-layout">
+                <!-- 左侧：建筑展示 -->
+                <div class="showcase">
+                    <div class="showcase-header">
+                        <h2>🏠 干栏建筑</h2>
+                        <p class="showcase-subtitle">以木为骨 · 依山而建 · 人居其上 · 畜养其下</p>
+                    </div>
+
+                    <!-- 建筑结构图 -->
+                    <div class="architecture-display">
+                        <div class="house-view" id="houseView">
+                            <!-- 屋顶 -->
+                            <div class="house-part roof" id="houseRoof">
+                                <div class="roof-tile"></div>
+                                <div class="roof-ridge"></div>
+                            </div>
+                            <!-- 上层人居 -->
+                            <div class="house-part upper" id="houseUpper">
+                                <div class="window-left"></div>
+                                <div class="door"></div>
+                                <div class="window-right"></div>
+                            </div>
+                            <!-- 中层梁柱 -->
+                            <div class="house-part beams" id="houseBeams">
+                                <div class="beam" style="left:10%;"></div>
+                                <div class="beam" style="left:35%;"></div>
+                                <div class="beam" style="left:60%;"></div>
+                                <div class="beam" style="left:85%;"></div>
+                            </div>
+                            <!-- 下层畜栏 -->
+                            <div class="house-part lower" id="houseLower">
+                                <div class="animal-pen">🐂🐷🐔</div>
+                            </div>
+                        </div>
+
+                        <!-- 标注点 -->
+                        <div class="annotation" style="top:15%;left:70%;" data-info="roof">
+                            <span class="annotation-dot"></span>
+                            <span class="annotation-label">青瓦屋顶</span>
+                        </div>
+                        <div class="annotation" style="top:40%;left:75%;" data-info="upper">
+                            <span class="annotation-dot"></span>
+                            <span class="annotation-label">人居层</span>
+                        </div>
+                        <div class="annotation" style="top:60%;left:15%;" data-info="beam">
+                            <span class="annotation-dot"></span>
+                            <span class="annotation-label">木柱支撑</span>
+                        </div>
+                        <div class="annotation" style="top:80%;left:50%;" data-info="lower">
+                            <span class="annotation-dot"></span>
+                            <span class="annotation-label">畜养层</span>
+                        </div>
+                    </div>
+
+                    <!-- 建筑材料与仪式 -->
+                    <div class="build-info">
+                        <div class="info-card">
+                            <h4>🪵 主要材料</h4>
+                            <p>杉木为主材，榫卯结构，不用一钉一铆。屋顶覆青瓦或杉树皮。</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>🎋 建造仪式</h4>
+                            <p>上梁时以鱼肉祭祀祖先，将染布挂在梁上祈福。全村人共同参与建房。</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>🏔️ 选址讲究</h4>
+                            <p>依山傍水，背山面田。水书先生择吉日动土，确保宅基稳固。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：互动探索 -->
+                <aside class="arch-interact">
+                    <!-- 建筑层次切换 -->
+                    <div class="interact-card layer-explore">
+                        <h3>🔍 分层探索</h3>
+                        <p>点击按钮查看各层功能：</p>
+                        <div class="layer-buttons">
+                            <button class="layer-btn" data-layer="roof">🏠 屋顶</button>
+                            <button class="layer-btn" data-layer="upper">🛏️ 人居层</button>
+                            <button class="layer-btn" data-layer="beam">🪵 梁柱</button>
+                            <button class="layer-btn" data-layer="lower">🐂 畜养层</button>
+                        </div>
+                        <div class="layer-info" id="layerInfo">
+                            <p>👆 点击上方按钮查看详情</p>
+                        </div>
+                    </div>
+
+                    <!-- 上梁仪式动画 -->
+                    <div class="interact-card ritual-card">
+                        <h3>🎋 上梁仪式</h3>
+                        <div class="ritual-scene" id="ritualScene">
+                            <div class="ritual-beam">
+                                <span class="ritual-emoji">🪵</span>
+                                <div class="ritual-cloth" id="ritualCloth">🔴🔵</div>
+                            </div>
+                            <div class="ritual-offering">
+                                <span>🐟</span>
+                                <span>🍚</span>
+                                <span>🍶</span>
+                            </div>
+                            <div class="ritual-people">
+                                <span>👨‍👩‍👧‍👦</span>
+                                <span>👴</span>
+                                <span>🧑‍🌾</span>
+                            </div>
+                        </div>
+                        <button class="ritual-btn" id="btnRitual">🎬 观看仪式</button>
+                        <div class="ritual-text" id="ritualText">
+                            <p>点击按钮开始仪式模拟</p>
+                        </div>
+                    </div>
+
+                    <!-- 迁徙历史 -->
+                    <div class="interact-card migration-card">
+                        <h3>🗺️ 水族迁徙简史</h3>
+                        <div class="migration-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <h4>秦汉时期</h4>
+                                    <p>水族先民生活在睢水流域（今河南睢县一带）</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <h4>唐宋时期</h4>
+                                    <p>南迁至黔桂边境，融入百越文化圈</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <h4>明清时期</h4>
+                                    <p>定居黔南三都一带，形成稳定聚居区</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <h4>现代</h4>
+                                    <p>三都水族自治县是全国唯一的水族自治县</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="life.js"></script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+/* ========== 基础重置与全局样式 ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-deep-blue: #0a1628;
+    --color-indigo: #1a2744;
+    --color-cinnabar: #c43a31;
+    --color-gold: #d4a853;
+    --color-cream: #f5e6d3;
+    --color-water: #4a90d9;
+    --font-serif: 'Noto Serif SC', 'SimSun', 'STSong', serif;
+    --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: linear-gradient(180deg, var(--color-deep-blue) 0%, #0d1f3c 50%, #162a4a 100%);
+    color: var(--color-cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ========== 星空背景 ========== */
+.stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--duration) ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* 水波纹效果 */
+.water-ripple {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(0deg, 
+        rgba(74, 144, 217, 0.15) 0%, 
+        rgba(74, 144, 217, 0.05) 50%, 
+        transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+    animation: waterFlow 8s ease-in-out infinite;
+}
+
+@keyframes waterFlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ========== 导航栏 ========== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 22, 40, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212, 168, 83, 0.2);
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    font-size: 28px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.brand-text {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--color-gold), var(--color-cinnabar));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    color: var(--color-cream);
+    text-decoration: none;
+    font-size: 15px;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-cinnabar);
+    transition: width 0.3s;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: var(--color-gold);
+}
+
+.nav-link.active {
+    color: var(--color-cinnabar);
+}
+
+/* ========== 主布局 ========== */
+.main-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 30px;
+    padding: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ========== 日历卡片 ========== */
+.calendar-card {
+    background: rgba(26, 39, 68, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(212, 168, 83, 0.25);
+    border-radius: 20px;
+    padding: 40px;
+    transition: all 0.4s ease;
+}
+
+.calendar-card:hover {
+    border-color: rgba(212, 168, 83, 0.5);
+    box-shadow: 0 0 40px rgba(212, 168, 83, 0.1), inset 0 0 40px rgba(74, 144, 217, 0.05);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(212, 168, 83, 0.2);
+}
+
+.lunar-year {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--color-gold);
+    display: block;
+}
+
+.solar-date {
+    font-size: 48px;
+    font-weight: 900;
+    font-family: var(--font-serif);
+    display: block;
+    margin: 5px 0;
+    background: linear-gradient(180deg, #fff, #d4a853);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.weekday {
+    font-size: 16px;
+    color: rgba(245, 230, 211, 0.7);
+}
+
+.festival-badge {
+    background: linear-gradient(135deg, var(--color-cinnabar), #e85d50);
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 700;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* 吉凶指示 */
+.fortune-indicator {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+}
+
+.fortune-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2d8a4e, #1a5c32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(45, 138, 78, 0.4);
+    animation: fortuneGlow 3s ease-in-out infinite;
+}
+
+@keyframes fortuneGlow {
+    0%, 100% { box-shadow: 0 0 30px rgba(45, 138, 78, 0.4); }
+    50% { box-shadow: 0 0 50px rgba(45, 138, 78, 0.7); }
+}
+
+.fortune-text {
+    font-size: 36px;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.fortune-details {
+    flex: 1;
+}
+
+.fortune-element {
+    font-size: 18px;
+    margin-bottom: 8px;
+    padding: 8px 15px;
+    background: rgba(45, 138, 78, 0.2);
+    border-radius: 8px;
+    border-left: 3px solid #2d8a4e;
+}
+
+.fortune-element.avoid {
+    background: rgba(196, 58, 49, 0.2);
+    border-left-color: var(--color-cinnabar);
+}
+
+/* 水书文字展示 */
+.suichar-display {
+    margin-bottom: 30px;
+}
+
+.suichar-display h3 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: var(--color-gold);
+}
+
+.suichar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 15px;
+}
+
+.sui-char-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(212, 168, 83, 0.3);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.sui-char-card:hover {
+    background: rgba(212, 168, 83, 0.15);
+    border-color: var(--color-gold);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.sui-char-symbol {
+    font-size: 40px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.sui-char-label {
+    font-size: 12px;
+    color: rgba(245, 230, 211, 0.6);
+}
+
+/* 五行显示 */
+.wuxing-display {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 25px;
+    background: rgba(196, 58, 49, 0.1);
+    border-radius: 15px;
+    border: 1px solid rgba(196, 58, 49, 0.3);
+}
+
+.wuxing-element {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.wuxing-element.fire {
+    color: #ff6b6b;
+}
+
+.wuxing-icon {
+    font-size: 40px;
+}
+
+.wuxing-text {
+    font-size: 28px;
+    font-weight: 900;
+    font-family: var(--font-serif);
+}
+
+.wuxing-tip {
+    color: rgba(245, 230, 211, 0.7);
+    font-size: 14px;
+}
+
+/* 谚语 */
+.proverb-display {
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(74, 144, 217, 0.1), rgba(74, 144, 217, 0.05));
+    border-radius: 15px;
+    border: 1px solid rgba(74, 144, 217, 0.2);
+}
+
+.proverb-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+    animation: float 2s ease-in-out infinite;
+}
+
+.proverb-text {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-style: italic;
+    color: var(--color-cream);
+    margin-bottom: 10px;
+}
+
+.proverb-source {
+    font-size: 13px;
+    color: rgba(245, 230, 211, 0.5);
+}
+
+/* ========== 侧边栏 ========== */
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.panel-card {
+    background: rgba(26, 39, 68, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(212, 168, 83, 0.25);
+    border-radius: 16px;
+    padding: 25px;
+    transition: all 0.3s;
+}
+
+.panel-card:hover {
+    border-color: rgba(212, 168, 83, 0.5);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.panel-header h3 {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--color-gold);
+}
+
+.location-tag {
+    font-size: 12px;
+    color: rgba(245, 230, 211, 0.6);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.star-visualization {
+    height: 120px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.star-visualization canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.star-name {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.star-meaning {
+    font-size: 13px;
+    color: rgba(245, 230, 211, 0.7);
+    margin-bottom: 10px;
+}
+
+.star-position {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: rgba(245, 230, 211, 0.5);
+}
+
+.star-comparison {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(212, 168, 83, 0.2);
+}
+
+.star-comparison small {
+    font-size: 12px;
+    color: rgba(245, 230, 211, 0.4);
+    font-style: italic;
+}
+
+/* 天气面板 */
+.weather-main {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.weather-icon {
+    font-size: 40px;
+}
+
+.weather-temp {
+    font-size: 36px;
+    font-weight: 900;
+}
+
+.weather-desc {
+    font-size: 14px;
+    color: rgba(245, 230, 211, 0.7);
+}
+
+.weather-proverb {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.weather-proverb p {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.weather-proverb small {
+    font-size: 11px;
+    color: rgba(245, 230, 211, 0.5);
+}
+
+.weather-farming {
+    font-size: 13px;
+    color: rgba(245, 230, 211, 0.7);
+}
+
+/* 寄语面板 */
+.message-panel {
+    background: linear-gradient(135deg, rgba(196, 58, 49, 0.15), rgba(212, 168, 83, 0.1));
+    text-align: center;
+    padding: 30px 25px;
+}
+
+.message-quote {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--color-gold), var(--color-cinnabar));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.message-sub {
+    font-size: 14px;
+    color: rgba(245, 230, 211, 0.6);
+}
+
+/* 页脚 */
+.footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(10, 22, 40, 0.8);
+    border-top: 1px solid rgba(212, 168, 83, 0.2);
+    margin-top: 60px;
+}
+
+.footer-content p {
+    font-size: 13px;
+    color: rgba(245, 230, 211, 0.5);
+    margin-bottom: 8px;
+}
+
+.footer-link {
+    color: var(--color-gold);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-link:hover {
+    color: var(--color-cinnabar);
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+    
+    .navbar {
+        padding: 12px 20px;
+    }
+    
+    .nav-links {
+        gap: 15px;
+        font-size: 13px;
+    }
+    
+    .solar-date {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 640px) {
+    .nav-links {
+        display: none;
+    }
+    
+    .calendar-card {
+        padding: 20px;
+    }
+    
+    .fortune-indicator {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .solar-date {
+        font-size: 30px;
+    }
+}

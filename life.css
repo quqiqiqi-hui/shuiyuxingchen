@@ -1,0 +1,451 @@
+/* ========== 基础重置 ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --color-deep-blue: #0a1628;
+    --color-indigo: #1a2744;
+    --color-cinnabar: #c43a31;
+    --color-cinnabar-light: #e85d50;
+    --color-gold: #d4a853;
+    --color-gold-light: #e8c97a;
+    --color-cream: #f5e6d3;
+    --color-water: #4a90d9;
+    --color-green: #2d8a4e;
+    --font-serif: 'Noto Serif SC', 'SimSun', 'STSong', serif;
+    --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: linear-gradient(180deg, var(--color-deep-blue) 0%, #0d1f3c 50%, #162a4a 100%);
+    color: var(--color-cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ========== 星空背景 ========== */
+.stars-bg {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+}
+
+/* ========== 导航栏 ========== */
+.navbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10, 22, 40, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212, 168, 83, 0.2);
+    padding: 16px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.brand-icon { font-size: 28px; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+.brand-text {
+    font-family: var(--font-serif); font-size: 24px; font-weight: 900;
+    background: linear-gradient(135deg, var(--color-gold), var(--color-cinnabar));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.nav-links { display: flex; gap: 30px; }
+.nav-link {
+    color: var(--color-cream); text-decoration: none; font-size: 15px;
+    padding: 8px 0; position: relative; transition: color 0.3s;
+}
+.nav-link::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--color-cinnabar); transition: width 0.3s;
+}
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+.nav-link.active { color: var(--color-cinnabar); }
+
+/* ========== 主内容区 ========== */
+.main-content {
+    position: relative; z-index: 1;
+    padding: 30px 40px 60px; max-width: 1400px; margin: 0 auto;
+}
+
+/* ========== 板块切换标签 ========== */
+.tab-bar {
+    display: flex; gap: 5px; margin-bottom: 30px;
+    background: rgba(26, 39, 68, 0.5); border-radius: 16px;
+    padding: 5px; backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 168, 83, 0.2);
+}
+.tab-btn {
+    flex: 1; padding: 14px 20px; border: none;
+    background: transparent; color: rgba(245, 230, 211, 0.6);
+    font-size: 15px; cursor: pointer; border-radius: 12px;
+    transition: all 0.3s; font-family: var(--font-sans);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.tab-btn:hover { color: var(--color-cream); background: rgba(212, 168, 83, 0.1); }
+.tab-btn.active {
+    background: rgba(212, 168, 83, 0.2); color: var(--color-gold);
+    font-weight: 700; box-shadow: 0 0 20px rgba(212, 168, 83, 0.15);
+}
+.tab-icon { font-size: 20px; }
+
+/* ========== 板块内容 ========== */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.4s ease-out; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+.content-layout {
+    display: grid; grid-template-columns: 1fr 380px; gap: 25px;
+}
+
+/* ========== 展示区通用 ========== */
+.showcase {
+    background: rgba(26, 39, 68, 0.6); backdrop-filter: blur(15px);
+    border: 1px solid rgba(212, 168, 83, 0.25); border-radius: 20px;
+    padding: 30px;
+}
+.showcase-header { margin-bottom: 25px; }
+.showcase-header h2 {
+    font-family: var(--font-serif); font-size: 28px;
+    color: var(--color-gold); margin-bottom: 5px;
+}
+.showcase-subtitle { font-size: 14px; color: rgba(245, 230, 211, 0.5); }
+
+/* ====== 马尾绣展示 ====== */
+.embroidery-display { margin-bottom: 25px; }
+.embroidery-frame {
+    width: 100%; max-width: 350px; aspect-ratio: 1;
+    margin: 0 auto 15px; background: rgba(0, 0, 0, 0.4);
+    border: 3px solid rgba(212, 168, 83, 0.4); border-radius: 15px;
+    position: relative; cursor: grab; overflow: hidden;
+}
+.embroidery-frame:active { cursor: grabbing; }
+.embroidery-piece {
+    position: absolute; inset: 20px;
+    background: rgba(196, 58, 49, 0.15);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+}
+.pattern-layer {
+    position: absolute; border-radius: 50%;
+    border: 2px solid rgba(212, 168, 83, 0.5);
+    animation: patternPulse 3s ease-in-out infinite;
+}
+#patternLayer1 { width: 85%; height: 85%; animation-delay: 0s; }
+#patternLayer2 { width: 60%; height: 60%; animation-delay: 0.5s; }
+#patternLayer3 { width: 30%; height: 30%; animation-delay: 1s; }
+@keyframes patternPulse { 0%,100%{transform:scale(1);opacity:0.6} 50%{transform:scale(1.05);opacity:1} }
+.rotate-hint {
+    text-align: center; font-size: 12px; color: rgba(245, 230, 211, 0.4);
+}
+.step-indicators { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+.step-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(212, 168, 83, 0.3); cursor: pointer; transition: all 0.3s;
+}
+.step-dot.active { background: var(--color-cinnabar); box-shadow: 0 0 10px var(--color-cinnabar); }
+
+/* 步骤卡片 */
+.steps-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.step-card {
+    background: rgba(0, 0, 0, 0.3); padding: 18px; border-radius: 12px;
+    border: 1px solid rgba(212, 168, 83, 0.15); transition: all 0.3s; cursor: pointer;
+}
+.step-card:hover { border-color: var(--color-gold); transform: translateY(-3px); }
+.step-card.active { border-color: var(--color-cinnabar); background: rgba(196, 58, 49, 0.1); }
+.step-number {
+    font-family: var(--font-serif); font-size: 32px; font-weight: 900;
+    color: var(--color-gold); opacity: 0.3; margin-bottom: 8px;
+}
+.step-card h3 { font-size: 15px; margin-bottom: 6px; color: var(--color-gold); }
+.step-card p { font-size: 12px; color: rgba(245, 230, 211, 0.6); line-height: 1.6; }
+
+/* ====== 小游戏 ====== */
+.mini-game {
+    background: rgba(26, 39, 68, 0.6); backdrop-filter: blur(15px);
+    border: 1px solid rgba(212, 168, 83, 0.25); border-radius: 20px;
+    padding: 25px;
+}
+.game-header { margin-bottom: 20px; text-align: center; }
+.game-header h3 { font-family: var(--font-serif); font-size: 20px; color: var(--color-gold); }
+.game-header p { font-size: 13px; color: rgba(245, 230, 211, 0.5); }
+.game-area { position: relative; margin-bottom: 15px; }
+#gameCanvas {
+    width: 100%; aspect-ratio: 1; background: rgba(0, 0, 0, 0.4);
+    border: 2px dashed rgba(212, 168, 83, 0.3); border-radius: 15px;
+    cursor: crosshair;
+}
+.game-score { text-align: center; font-size: 18px; margin-top: 10px; color: var(--color-gold); }
+.score-value { font-weight: 900; font-size: 28px; }
+.game-best { text-align: center; font-size: 13px; color: rgba(245, 230, 211, 0.4); }
+.game-controls { display: flex; gap: 10px; margin: 15px 0; }
+.game-btn {
+    flex: 1; padding: 12px; border: 1px solid var(--color-cinnabar);
+    background: var(--color-cinnabar); color: white; border-radius: 10px;
+    cursor: pointer; font-family: var(--font-sans); font-size: 14px; transition: all 0.3s;
+}
+.game-btn:hover { background: var(--color-cinnabar-light); }
+.game-btn.secondary {
+    background: transparent; border-color: rgba(212, 168, 83, 0.5); color: var(--color-cream);
+}
+.game-btn.secondary:hover { background: rgba(212, 168, 83, 0.1); }
+.game-tip {
+    background: rgba(74, 144, 217, 0.1); padding: 12px;
+    border-radius: 8px; font-size: 12px; color: rgba(245, 230, 211, 0.6);
+}
+.game-achievement {
+    text-align: center; padding: 20px; margin-top: 15px;
+    background: rgba(45, 138, 78, 0.15); border: 1px solid rgba(45, 138, 78, 0.3);
+    border-radius: 12px; animation: achievementPop 0.5s ease-out;
+}
+@keyframes achievementPop { from{transform:scale(0)} to{transform:scale(1)} }
+.achievement-icon { font-size: 40px; }
+.game-achievement p { color: #4caf84; margin-top: 8px; }
+
+/* ====== 酸辣厨房 ====== */
+.kitchen-scene { margin-bottom: 25px; }
+.dining-table {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 15px;
+    padding: 25px; background: rgba(0, 0, 0, 0.3); border-radius: 15px;
+}
+.dish-card {
+    background: rgba(26, 39, 68, 0.6); padding: 20px; text-align: center;
+    border-radius: 12px; border: 1px solid rgba(212, 168, 83, 0.2);
+    cursor: pointer; transition: all 0.3s;
+}
+.dish-card:hover { border-color: var(--color-gold); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.dish-card.interactive { border-color: var(--color-cinnabar); animation: wineGlow 2s ease-in-out infinite; }
+@keyframes wineGlow { 0%,100%{box-shadow:0 0 0 0 rgba(196,58,49,0.4)} 50%{box-shadow:0 0 20px 5px rgba(196,58,49,0.3)} }
+.dish-emoji { font-size: 44px; margin-bottom: 8px; }
+.dish-name { font-weight: 700; font-size: 16px; color: var(--color-gold); }
+.dish-desc { font-size: 12px; color: rgba(245, 230, 211, 0.5); }
+
+.recipe-detail {
+    background: rgba(0, 0, 0, 0.3); padding: 25px;
+    border-radius: 12px; min-height: 150px;
+}
+.recipe-placeholder { text-align: center; color: rgba(245, 230, 211, 0.4); padding: 30px; }
+.recipe-icon { font-size: 40px; display: block; margin-bottom: 10px; }
+.recipe-content h3 { font-family: var(--font-serif); font-size: 22px; color: var(--color-gold); margin-bottom: 15px; }
+.recipe-section { margin-bottom: 15px; }
+.recipe-section h4 { font-size: 14px; color: var(--color-cinnabar-light); margin-bottom: 5px; }
+.recipe-section p { font-size: 13px; line-height: 1.7; color: rgba(245, 230, 211, 0.7); }
+
+/* 厨房互动卡片 */
+.kitchen-interact { display: flex; flex-direction: column; gap: 15px; }
+.interact-card {
+    background: rgba(26, 39, 68, 0.6); backdrop-filter: blur(15px);
+    border: 1px solid rgba(212, 168, 83, 0.25); border-radius: 16px;
+    padding: 20px;
+}
+.interact-card h3 { font-family: var(--font-serif); font-size: 17px; color: var(--color-gold); margin-bottom: 10px; }
+.interact-card > p { font-size: 13px; color: rgba(245, 230, 211, 0.6); margin-bottom: 12px; }
+
+/* 敬酒互动 */
+.shout-btn {
+    width: 100%; padding: 16px; font-size: 18px; font-weight: 700;
+    background: var(--color-cinnabar); color: white; border: none;
+    border-radius: 12px; cursor: pointer; transition: all 0.3s;
+    font-family: var(--font-sans);
+}
+.shout-btn:hover { background: var(--color-cinnabar-light); transform: scale(1.02); }
+.shout-btn.pressed { animation: shoutPress 0.5s ease-out; }
+@keyframes shoutPress { 0%{transform:scale(1)} 30%{transform:scale(0.95)} 100%{transform:scale(1.05)} }
+.shout-display {
+    text-align: center; margin-top: 15px; opacity: 0;
+    transition: opacity 0.3s; max-height: 0; overflow: hidden;
+}
+.shout-display.visible { opacity: 1; max-height: 100px; }
+.shout-word {
+    display: block; font-family: var(--font-serif); font-size: 36px; font-weight: 900;
+    color: var(--color-cinnabar-light); text-shadow: 0 0 20px rgba(196, 58, 49, 0.5);
+}
+.shout-meaning { font-size: 13px; color: rgba(245, 230, 211, 0.5); }
+
+/* 辣度滑块 */
+.spice-slider { margin: 15px 0; }
+.spice-slider input[type="range"] { width: 100%; accent-color: var(--color-cinnabar); }
+.spice-labels { display: flex; justify-content: space-between; font-size: 10px; color: rgba(245, 230, 211, 0.4); margin-top: 5px; }
+.spice-result {
+    font-size: 14px; color: rgba(245, 230, 211, 0.7); text-align: center;
+    padding: 10px; background: rgba(0, 0, 0, 0.2); border-radius: 8px; margin-top: 10px;
+}
+
+/* 谚语滚动 */
+.proverb-card .proverb-scroll p {
+    padding: 10px 0; border-bottom: 1px solid rgba(212, 168, 83, 0.1);
+    font-size: 14px; font-style: italic; color: rgba(245, 230, 211, 0.7);
+}
+
+/* 敬酒弹窗 */
+.toast-overlay {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.5s;
+}
+.toast-overlay.visible { opacity: 1; pointer-events: all; }
+.toast-content { text-align: center; }
+.toast-emoji {
+    font-size: 80px; animation: toastBounce 0.6s ease-out;
+    display: block;
+}
+@keyframes toastBounce {
+    0%{transform:translateY(-200px);opacity:0}
+    50%{transform:translateY(20px);opacity:1}
+    100%{transform:translateY(0)}
+}
+.toast-word {
+    font-family: var(--font-serif); font-size: 64px; font-weight: 900;
+    color: var(--color-cinnabar-light);
+    text-shadow: 0 0 40px rgba(196, 58, 49, 0.6);
+    margin: 20px 0;
+}
+.toast-meaning { font-size: 16px; color: rgba(245, 230, 211, 0.6); margin-bottom: 30px; }
+.toast-close {
+    padding: 12px 30px; font-size: 16px; border-radius: 25px;
+    background: var(--color-cinnabar); color: white; border: none;
+    cursor: pointer; font-family: var(--font-sans); transition: all 0.3s;
+}
+.toast-close:hover { background: var(--color-cinnabar-light); }
+
+/* ====== 干栏建筑 ====== */
+.architecture-display {
+    position: relative; margin-bottom: 25px;
+    background: rgba(0, 0, 0, 0.3); border-radius: 15px;
+    padding: 30px; min-height: 350px;
+}
+.house-view {
+    max-width: 250px; margin: 0 auto; position: relative;
+}
+.house-part {
+    transition: all 0.5s; border-radius: 4px;
+}
+.roof {
+    margin: 0 auto; height: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-bottom: 70px solid #3d3d3d;
+    filter: brightness(1);
+    transition: filter 0.5s;
+}
+.roof.highlight { filter: brightness(1.5); border-bottom-color: #5d5d5d; }
+.upper {
+    background: #5c4033; margin: 0 15px; height: 80px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 15px; position: relative; transition: background 0.5s;
+}
+.upper.highlight { background: #7a5c4f; }
+.window-left, .window-right {
+    width: 25px; height: 25px; background: rgba(212, 168, 83, 0.4);
+    border-radius: 4px;
+}
+.door {
+    width: 30px; height: 45px; background: rgba(196, 58, 49, 0.5);
+    border-radius: 4px 4px 0 0;
+}
+.beams {
+    display: flex; justify-content: space-around; padding: 0 15px;
+    height: 30px; background: transparent;
+}
+.beam {
+    width: 8px; height: 30px; background: #8B7355;
+    transition: height 0.5s, background 0.5s;
+}
+.beam.highlight { height: 40px; background: #a0845c; }
+.lower {
+    background: #4a3728; margin: 0 15px; height: 50px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; transition: background 0.5s;
+}
+.lower.highlight { background: #5c4535; }
+
+/* 标注点 */
+.annotation {
+    position: absolute; cursor: pointer; z-index: 2;
+}
+.annotation-dot {
+    display: block; width: 12px; height: 12px;
+    background: var(--color-cinnabar-light); border-radius: 50%;
+    animation: dotPulse 2s ease-in-out infinite;
+    margin: 0 auto;
+}
+@keyframes dotPulse { 0%,100%{box-shadow:0 0 0 0 rgba(232,93,80,0.6)} 50%{box-shadow:0 0 0 10px rgba(232,93,80,0)} }
+.annotation-label {
+    font-size: 11px; color: var(--color-cream); white-space: nowrap;
+    margin-top: 3px; display: block; text-align: center;
+    text-shadow: 0 0 5px rgba(0,0,0,0.8);
+}
+
+/* 建筑信息卡片 */
+.build-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.info-card {
+    background: rgba(0, 0, 0, 0.3); padding: 18px;
+    border-radius: 12px; border: 1px solid rgba(212, 168, 83, 0.15);
+}
+.info-card h4 { font-size: 14px; color: var(--color-gold); margin-bottom: 8px; }
+.info-card p { font-size: 12px; color: rgba(245, 230, 211, 0.6); line-height: 1.6; }
+
+/* 建筑互动区 */
+.arch-interact { display: flex; flex-direction: column; gap: 15px; }
+
+.layer-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.layer-btn {
+    padding: 10px; border-radius: 8px;
+    background: rgba(0, 0, 0, 0.3); color: var(--color-cream);
+    border: 1px solid rgba(212, 168, 83, 0.3); cursor: pointer;
+    font-family: var(--font-sans); font-size: 13px; transition: all 0.3s;
+}
+.layer-btn:hover { background: rgba(212, 168, 83, 0.15); }
+.layer-btn.active { background: var(--color-cinnabar); border-color: var(--color-cinnabar); }
+.layer-info {
+    background: rgba(0, 0, 0, 0.2); padding: 15px;
+    border-radius: 8px; font-size: 13px; line-height: 1.7;
+    color: rgba(245, 230, 211, 0.7); min-height: 60px;
+}
+
+/* 仪式场景 */
+.ritual-scene {
+    display: flex; align-items: center; justify-content: space-around;
+    padding: 15px; background: rgba(0, 0, 0, 0.3); border-radius: 10px;
+    margin: 12px 0; font-size: 28px;
+}
+.ritual-beam { text-align: center; }
+.ritual-cloth { font-size: 14px; margin-top: 5px; opacity: 0.5; transition: opacity 0.5s; }
+.ritual-cloth.active { opacity: 1; animation: clothWave 1s ease-in-out infinite; }
+@keyframes clothWave { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+.ritual-btn {
+    width: 100%; padding: 12px; margin: 10px 0;
+    background: var(--color-cinnabar); color: white; border: none;
+    border-radius: 10px; cursor: pointer; font-family: var(--font-sans);
+    font-size: 14px; transition: all 0.3s;
+}
+.ritual-btn:hover { background: var(--color-cinnabar-light); }
+.ritual-text { font-size: 12px; color: rgba(245, 230, 211, 0.5); text-align: center; }
+
+/* 迁徙时间线 */
+.migration-timeline { margin-top: 10px; }
+.timeline-item {
+    display: flex; gap: 12px; padding: 12px 0;
+    border-left: 2px solid rgba(212, 168, 83, 0.3);
+    padding-left: 20px; position: relative;
+}
+.timeline-dot {
+    position: absolute; left: -6px; top: 16px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--color-gold); border: 2px solid rgba(212, 168, 83, 0.5);
+}
+.timeline-content h4 { font-size: 14px; color: var(--color-gold); margin-bottom: 3px; }
+.timeline-content p { font-size: 12px; color: rgba(245, 230, 211, 0.5); }
+
+/* ========== 响应式 ========== */
+@media (max-width: 1024px) {
+    .content-layout { grid-template-columns: 1fr; }
+    .main-content { padding: 15px; }
+    .tab-bar { flex-direction: column; }
+    .kitchen-interact, .arch-interact { flex-direction: row; flex-wrap: wrap; }
+    .interact-card { flex: 1 1 250px; }
+}
+
+@media (max-width: 640px) {
+    .nav-links { gap: 10px; font-size: 12px; }
+    .steps-detail { grid-template-columns: 1fr; }
+    .dining-table { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .annotation-label { font-size: 9px; }
+}
